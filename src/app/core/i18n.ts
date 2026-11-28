@@ -25,6 +25,31 @@ const ES: Record<string, string> = {
   'landing.cta.panel': 'Ir a mi panel',
   'landing.cta.register': 'Registrar mi empresa',
   'landing.cta.login': 'Ingresar',
+  'landing.chip1': 'Sin mover dinero',
+  'landing.chip2': 'Acta con respaldo legal',
+  'landing.chip3': 'Privacidad total',
+  'landing.chip4': 'Suscripción fija',
+  'landing.stat1.v': '20+',
+  'landing.stat1.l': 'empresas ya validaron el modelo',
+  'landing.stat2.v': '0%',
+  'landing.stat2.l': 'interés bancario para compensar',
+  'landing.stat3.v': '100%',
+  'landing.stat3.l': 'respaldo legal con acta',
+  'landing.stat4.v': '24/7',
+  'landing.stat4.l': 'la red trabajando por vos',
+  'landing.benefits': 'Qué ganás con QUADRA',
+  'landing.b1.t': 'Caja liberada sin préstamos',
+  'landing.b1.x':
+    'Cancelás lo que debés con lo que te deben — no con crédito caro que se come tu ganancia.',
+  'landing.b2.t': 'Cobrás sin desgastar la relación',
+  'landing.b2.x':
+    'Se acabaron las llamadas de cobranza: la compensación es voluntaria y acordada entre todos.',
+  'landing.b3.t': 'Todo con respaldo legal',
+  'landing.b3.x':
+    'Cada compensación emite un acta con partes, NITs y montos — el documento que tu contador necesita.',
+  'landing.b4.t': 'Privacidad garantizada',
+  'landing.b4.x':
+    'Solo ves a tus contrapartes directas. El resto de la red aparece anonimizado, con montos protegidos.',
   'landing.how': 'Cómo funciona',
   'landing.step1.t': 'Registra tus cuentas',
   'landing.step1.x':
@@ -38,6 +63,30 @@ const ES: Record<string, string> = {
   'landing.step4.t': 'Una suscripción, toda la red',
   'landing.step4.x':
     'Plan mensual fijo por empresa, sin comisiones porcentuales ni costos escondidos. Todo lo que se compensa es ahorro tuyo.',
+  'landing.whom': 'Para quién es',
+  'landing.whomSub':
+    'Si tu empresa vende y compra a crédito — le deben y le debe — QUADRA es para vos.',
+  'landing.sector1': 'Ferreterías',
+  'landing.sector2': 'Importadoras de filtros y llantas',
+  'landing.sector3': 'Distribuidoras',
+  'landing.sector4': 'Constructoras',
+  'landing.sector5': 'Transportistas',
+  'landing.sectorMore': 'y cualquier pyme con deudas cruzadas',
+  'landing.diff': 'La diferencia',
+  'landing.diffSub':
+    'Frente a cubrir el hueco con plata prestada, QUADRA apaga la deuda misma:',
+  'landing.d1.t': 'Sin préstamos',
+  'landing.d1.x':
+    'No pagás intereses bancarios por usar plata que de todos modos ya te deben.',
+  'landing.d2.t': 'Sin vender facturas',
+  'landing.d2.x':
+    'A diferencia del factoring, no cedés tu cobro con descuento: la deuda se anula, no se vende.',
+  'landing.d3.t': 'Sin perseguir clientes',
+  'landing.d3.x':
+    'El motor encuentra los círculos de deuda; no dependés de llamar a cada empresa una por una.',
+  'landing.d4.t': 'Sin exponer tus cuentas',
+  'landing.d4.x':
+    'Tus montos y contrapartes indirectas son privados — nadie puede espiar tu libro.',
   'landing.why': 'Por qué existe',
   'landing.why.vision.t': 'Visión',
   'landing.why.vision.x':
@@ -48,6 +97,10 @@ const ES: Record<string, string> = {
   'landing.why.valor.t': 'Valor',
   'landing.why.valor.x':
     'Liberás caja de verdad: pagás lo que debés con lo que te deben, sin préstamos caros ni intereses que se comen tu ganancia.',
+  'landing.ctaEnd.t': 'Empezá a liberar tu caja',
+  'landing.ctaEnd.x':
+    'Registrá tu empresa y cargá tus cuentas — la red empieza a trabajar desde el primer vínculo.',
+  'landing.ctaEnd.btn': 'Registrar mi empresa',
   'landing.demo':
     'PoC de demostración — todas las empresas, NITs, montos y credenciales son ficticios',
 
@@ -400,6 +453,31 @@ const EN: Record<string, string> = {
   'landing.cta.panel': 'Go to my dashboard',
   'landing.cta.register': 'Register my company',
   'landing.cta.login': 'Sign in',
+  'landing.chip1': 'No money moves',
+  'landing.chip2': 'Legally backed deed',
+  'landing.chip3': 'Full privacy',
+  'landing.chip4': 'Fixed subscription',
+  'landing.stat1.v': '20+',
+  'landing.stat1.l': 'companies already validated the model',
+  'landing.stat2.v': '0%',
+  'landing.stat2.l': 'bank interest to compensate',
+  'landing.stat3.v': '100%',
+  'landing.stat3.l': 'legal backing via deed',
+  'landing.stat4.v': '24/7',
+  'landing.stat4.l': 'the network working for you',
+  'landing.benefits': 'What you get with QUADRA',
+  'landing.b1.t': 'Cash freed without loans',
+  'landing.b1.x':
+    'You cancel what you owe with what is owed to you — not with expensive credit eating your margin.',
+  'landing.b2.t': 'Collect without hurting the relationship',
+  'landing.b2.x':
+    'No more collection calls: compensation is voluntary and agreed upon by every party.',
+  'landing.b3.t': 'Everything legally backed',
+  'landing.b3.x':
+    'Every compensation issues a deed with parties, tax IDs and amounts — the document your accountant needs.',
+  'landing.b4.t': 'Guaranteed privacy',
+  'landing.b4.x':
+    'You only see your direct counterparties. The rest of the network stays anonymized, amounts protected.',
   'landing.how': 'How it works',
   'landing.step1.t': 'Register your accounts',
   'landing.step1.x':
@@ -413,6 +491,30 @@ const EN: Record<string, string> = {
   'landing.step4.t': 'One subscription, the whole network',
   'landing.step4.x':
     'A fixed monthly plan per company — no percentage fees, no hidden costs. Whatever gets compensated is savings you keep.',
+  'landing.whom': 'Who it is for',
+  'landing.whomSub':
+    'If your company sells and buys on credit — it is owed and it owes — QUADRA is for you.',
+  'landing.sector1': 'Hardware stores',
+  'landing.sector2': 'Filter and tire importers',
+  'landing.sector3': 'Distributors',
+  'landing.sector4': 'Construction companies',
+  'landing.sector5': 'Carriers',
+  'landing.sectorMore': 'and any SME with crossed debts',
+  'landing.diff': 'The difference',
+  'landing.diffSub':
+    'Instead of plugging the gap with borrowed money, QUADRA extinguishes the debt itself:',
+  'landing.d1.t': 'No loans',
+  'landing.d1.x':
+    'You do not pay bank interest to use money that is owed to you anyway.',
+  'landing.d2.t': 'No invoice selling',
+  'landing.d2.x':
+    'Unlike factoring, you do not hand over your receivable at a discount: the debt is cancelled, not sold.',
+  'landing.d3.t': 'No chasing clients',
+  'landing.d3.x':
+    'The engine finds the debt circles; you do not depend on calling every company one by one.',
+  'landing.d4.t': 'No exposure',
+  'landing.d4.x':
+    'Your amounts and indirect counterparties stay private — nobody can peek into your books.',
   'landing.why': 'Why it exists',
   'landing.why.vision.t': 'Vision',
   'landing.why.vision.x':
@@ -423,6 +525,10 @@ const EN: Record<string, string> = {
   'landing.why.valor.t': 'Value',
   'landing.why.valor.x':
     'Real cash relief: you pay what you owe with what is owed to you — no expensive loans, no interest eating your margin.',
+  'landing.ctaEnd.t': 'Start freeing your cash',
+  'landing.ctaEnd.x':
+    'Register your company and upload your accounts — the network starts working from the first link.',
+  'landing.ctaEnd.btn': 'Register my company',
   'landing.whyText':
     'A hardware store owes a distributor, the distributor owes a carrier and the carrier owes the hardware store. All three think they have a cash-flow problem. What they have is an information problem. QUADRA draws the full map and makes the debt that cancels itself visible.',
   'landing.demo': 'Demonstration PoC — all companies, tax IDs, amounts and credentials are fictional',

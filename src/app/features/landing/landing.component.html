@@ -17,6 +17,33 @@
         <a mat-stroked-button routerLink="/login">{{ 'landing.cta.login' | t }}</a>
       }
     </div>
+    <div class="hero-chips">
+      @for (c of chips; track c) {
+        <span class="chip"><mat-icon>check_circle</mat-icon>{{ c | t }}</span>
+      }
+    </div>
+  </section>
+
+  <section class="stats">
+    @for (s of stats; track s.labelKey) {
+      <div class="stat">
+        <strong>{{ s.valueKey | t }}</strong>
+        <span>{{ s.labelKey | t }}</span>
+      </div>
+    }
+  </section>
+
+  <section class="how">
+    <h2>{{ 'landing.benefits' | t }}</h2>
+    <div class="steps">
+      @for (b of benefits; track b.icon) {
+        <div class="step-card">
+          <div class="step-icon"><mat-icon>{{ b.icon }}</mat-icon></div>
+          <h3>{{ b.titleKey | t }}</h3>
+          <p>{{ b.textKey | t }}</p>
+        </div>
+      }
+    </div>
   </section>
 
   <section class="how">
@@ -27,6 +54,31 @@
           <div class="step-icon"><mat-icon>{{ s.icon }}</mat-icon></div>
           <h3>{{ s.titleKey | t }}</h3>
           <p>{{ s.textKey | t }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="whom">
+    <h2>{{ 'landing.whom' | t }}</h2>
+    <p class="whom-sub">{{ 'landing.whomSub' | t }}</p>
+    <div class="sector-chips">
+      @for (sec of sectorChips; track sec) {
+        <span class="sector-chip">{{ sec | t }}</span>
+      }
+      <span class="sector-chip more">{{ 'landing.sectorMore' | t }}</span>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>{{ 'landing.diff' | t }}</h2>
+    <p class="section-sub">{{ 'landing.diffSub' | t }}</p>
+    <div class="steps">
+      @for (d of diffs; track d.icon) {
+        <div class="step-card">
+          <div class="step-icon"><mat-icon>{{ d.icon }}</mat-icon></div>
+          <h3>{{ d.titleKey | t }}</h3>
+          <p>{{ d.textKey | t }}</p>
         </div>
       }
     </div>
@@ -51,6 +103,20 @@
         <p>{{ 'landing.why.valor.x' | t }}</p>
       </div>
     </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>{{ 'landing.ctaEnd.t' | t }}</h2>
+    <p>{{ 'landing.ctaEnd.x' | t }}</p>
+    @if (!auth.isAuthenticated()) {
+      <a mat-flat-button routerLink="/register">
+        <mat-icon>business</mat-icon> {{ 'landing.ctaEnd.btn' | t }}
+      </a>
+    } @else {
+      <a mat-flat-button [routerLink]="homeLink()">
+        <mat-icon>dashboard</mat-icon> {{ 'landing.cta.panel' | t }}
+      </a>
+    }
   </section>
 
   <footer class="landing-footer">

@@ -64,6 +64,173 @@
   gap: 8px;
 }
 
+.hero-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-surface) 78%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.chip mat-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+  color: var(--quadra-copper);
+}
+
+:host-context(html.dark-theme) .chip mat-icon {
+  color: var(--quadra-copper-light);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  background: color-mix(in srgb, var(--mat-sys-surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.stat strong {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--quadra-copper), var(--quadra-copper-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat span {
+  font-size: 0.78rem;
+  color: var(--mat-sys-on-surface-variant);
+  line-height: 1.35;
+}
+
+.section-sub {
+  text-align: center;
+  margin: -16px 0 28px;
+  font-size: 0.95rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.whom {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  width: 100%;
+  text-align: center;
+}
+
+.whom h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--quadra-ink);
+}
+
+:host-context(html.dark-theme) .whom h2 {
+  color: #ece7e2;
+}
+
+.whom-sub {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.sector-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.sector-chip {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--quadra-copper) 40%, var(--mat-sys-outline-variant));
+  background: color-mix(in srgb, var(--quadra-copper) 8%, var(--mat-sys-surface));
+  color: var(--mat-sys-on-surface);
+}
+
+.sector-chip.more {
+  border-style: dashed;
+  border-color: var(--mat-sys-outline-variant);
+  background: transparent;
+  color: var(--mat-sys-on-surface-variant);
+  font-weight: 500;
+}
+
+.cta-band {
+  max-width: 720px;
+  margin: 16px auto 40px;
+  padding: 44px 32px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--quadra-copper) 35%, transparent);
+  background:
+    radial-gradient(ellipse 80% 120% at 50% 0%, rgba(181, 101, 63, 0.14), transparent 70%),
+    color-mix(in srgb, var(--mat-sys-surface) 78%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.cta-band h2 {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--quadra-ink);
+}
+
+:host-context(html.dark-theme) .cta-band h2 {
+  color: #ece7e2;
+}
+
+.cta-band p {
+  margin: 0 0 24px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+}
+
+.cta-band a {
+  height: 46px;
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .how {
   max-width: 1100px;
   margin: 0 auto;
