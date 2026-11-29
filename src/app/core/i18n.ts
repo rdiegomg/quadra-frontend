@@ -123,7 +123,7 @@ const ES: Record<string, string> = {
   'login.submit': 'Ingresar',
   'login.noaccount': '¿Tu empresa no está registrada?',
   'login.create': 'Crear cuenta',
-  'login.demo': 'Demo: admin@quadra.com / admin1234 — toyosa@quadra.com / demo1234',
+  'login.demo': 'Demo: admin@quadra.com / admin1234 — sofia@quadra.com / demo1234',
   'login.err.creds': 'Email o contraseña incorrectos',
   'login.err.profile': 'No se pudo cargar el perfil',
 
@@ -550,7 +550,7 @@ const EN: Record<string, string> = {
   'login.submit': 'Sign in',
   'login.noaccount': 'Is your company not registered?',
   'login.create': 'Create account',
-  'login.demo': 'Demo: admin@quadra.com / admin1234 — toyosa@quadra.com / demo1234',
+  'login.demo': 'Demo: admin@quadra.com / admin1234 — sofia@quadra.com / demo1234',
   'login.err.creds': 'Incorrect email or password',
   'login.err.profile': 'Could not load profile',
 
