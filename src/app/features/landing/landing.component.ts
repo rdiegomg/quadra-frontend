@@ -35,12 +35,6 @@ export class LandingComponent {
     'landing.chip4',
   ];
 
-  readonly stats = [
-    { valueKey: 'landing.stat1.v', labelKey: 'landing.stat1.l' },
-    { valueKey: 'landing.stat2.v', labelKey: 'landing.stat2.l' },
-    { valueKey: 'landing.stat3.v', labelKey: 'landing.stat3.l' },
-    { valueKey: 'landing.stat4.v', labelKey: 'landing.stat4.l' },
-  ];
 
   readonly benefits = [
     { icon: 'account_balance_wallet', titleKey: 'landing.b1.t', textKey: 'landing.b1.x' },

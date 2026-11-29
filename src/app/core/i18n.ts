@@ -29,14 +29,7 @@ const ES: Record<string, string> = {
   'landing.chip2': 'Acta con respaldo legal',
   'landing.chip3': 'Privacidad total',
   'landing.chip4': 'Suscripción fija',
-  'landing.stat1.v': '20+',
-  'landing.stat1.l': 'empresas ya validaron el modelo',
-  'landing.stat2.v': '0%',
-  'landing.stat2.l': 'interés bancario para compensar',
-  'landing.stat3.v': '100%',
-  'landing.stat3.l': 'respaldo legal con acta',
-  'landing.stat4.v': '24/7',
-  'landing.stat4.l': 'la red trabajando por vos',
+
   'landing.benefits': 'Qué ganás con QUADRA',
   'landing.b1.t': 'Caja liberada sin préstamos',
   'landing.b1.x':
@@ -462,14 +455,7 @@ const EN: Record<string, string> = {
   'landing.chip2': 'Legally backed deed',
   'landing.chip3': 'Full privacy',
   'landing.chip4': 'Fixed subscription',
-  'landing.stat1.v': '20+',
-  'landing.stat1.l': 'companies already validated the model',
-  'landing.stat2.v': '0%',
-  'landing.stat2.l': 'bank interest to compensate',
-  'landing.stat3.v': '100%',
-  'landing.stat3.l': 'legal backing via deed',
-  'landing.stat4.v': '24/7',
-  'landing.stat4.l': 'the network working for you',
+
   'landing.benefits': 'What you get with QUADRA',
   'landing.b1.t': 'Cash freed without loans',
   'landing.b1.x':

@@ -27,15 +27,6 @@
     </div>
   </section>
 
-  <section class="stats">
-    @for (s of stats; track s.labelKey) {
-      <div class="stat">
-        <strong>{{ s.valueKey | t }}</strong>
-        <span>{{ s.labelKey | t }}</span>
-      </div>
-    }
-  </section>
-
   <section class="how">
     <h2>{{ 'landing.benefits' | t }}</h2>
     <div class="steps">
