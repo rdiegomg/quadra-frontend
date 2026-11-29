@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { apiBase } from './api-base';
 import {
   Acta,
   AdminProposal,
@@ -29,7 +29,9 @@ import {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
-  private readonly api = environment.apiUrl;
+  private get api(): string {
+    return apiBase();
+  }
 
   getSectors(): Observable<Sector[]> {
     return this.http.get<Sector[]>(`${this.api}/sectors`);

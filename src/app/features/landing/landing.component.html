@@ -16,6 +16,9 @@
         </a>
         <a mat-stroked-button routerLink="/login">{{ 'landing.cta.login' | t }}</a>
       }
+      <button mat-stroked-button class="demo-btn" (click)="demo.enter()">
+        <mat-icon>play_circle</mat-icon> {{ 'demo.enter' | t }}
+      </button>
     </div>
     <div class="hero-chips">
       @for (c of chips; track c) {
@@ -109,9 +112,14 @@
     <h2>{{ 'landing.ctaEnd.t' | t }}</h2>
     <p>{{ 'landing.ctaEnd.x' | t }}</p>
     @if (!auth.isAuthenticated()) {
-      <a mat-flat-button routerLink="/register">
-        <mat-icon>business</mat-icon> {{ 'landing.ctaEnd.btn' | t }}
-      </a>
+      <div class="cta-actions">
+        <a mat-flat-button routerLink="/register">
+          <mat-icon>business</mat-icon> {{ 'landing.ctaEnd.btn' | t }}
+        </a>
+        <button mat-stroked-button class="demo-btn" (click)="demo.enter()">
+          <mat-icon>play_circle</mat-icon> {{ 'demo.enter' | t }}
+        </button>
+      </div>
     } @else {
       <a mat-flat-button [routerLink]="homeLink()">
         <mat-icon>dashboard</mat-icon> {{ 'landing.cta.panel' | t }}

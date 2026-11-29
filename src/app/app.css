@@ -72,6 +72,36 @@
   margin-right: 2px;
 }
 
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #fff8e1;
+  color: #7a5a00;
+  border-bottom: 1px solid #f0df9a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+:host-context(html.dark-theme) .demo-banner {
+  background: #3a2f0d;
+  color: #f5d76e;
+  border-bottom-color: #5c4c1a;
+}
+
+.demo-banner mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.demo-exit {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* ---- Responsive ---- */
 .nav-links {
   display: contents;

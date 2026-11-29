@@ -55,7 +55,8 @@
   justify-content: center;
 }
 
-.hero-cta a {
+.hero-cta a,
+.hero-cta .demo-btn {
   height: 46px;
   padding: 0 24px;
   font-size: 0.95rem;
@@ -223,7 +224,15 @@
   font-size: 0.95rem;
 }
 
-.cta-band a {
+.cta-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cta-band a,
+.cta-band .demo-btn {
   height: 46px;
   padding: 0 26px;
   display: inline-flex;

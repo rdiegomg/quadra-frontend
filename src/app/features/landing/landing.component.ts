@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { DemoService } from '../../core/demo.service';
 import { TranslatePipe } from '../../core/i18n';
 import { ThemeService } from '../../core/theme.service';
 import { environment } from '../../../environments/environment';
@@ -16,6 +17,7 @@ import { environment } from '../../../environments/environment';
 export class LandingComponent {
   protected readonly auth = inject(AuthService);
   protected readonly theme = inject(ThemeService);
+  protected readonly demo = inject(DemoService);
   readonly demoMode = environment.demoMode;
 
   readonly logoSrc = computed(() =>

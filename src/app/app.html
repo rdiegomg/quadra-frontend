@@ -97,4 +97,12 @@
   </button>
 </mat-toolbar>
 
+@if (demo.isDemo()) {
+  <div class="demo-banner">
+    <mat-icon>science</mat-icon>
+    <span>{{ 'demo.banner' | t }}</span>
+    <button mat-button class="demo-exit" (click)="demo.exit()">{{ 'demo.exit' | t }}</button>
+  </div>
+}
+
 <router-outlet />

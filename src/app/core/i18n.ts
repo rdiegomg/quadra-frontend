@@ -134,6 +134,11 @@ const ES: Record<string, string> = {
   'login.err.creds': 'Email o contraseña incorrectos',
   'login.err.profile': 'No se pudo cargar el perfil',
 
+  // demo mode
+  'demo.enter': 'Explorar demo',
+  'demo.banner': 'Modo demo — estás viendo datos ficticios',
+  'demo.exit': 'Salir del demo',
+
   // register
   'reg.title': 'Registra tu empresa',
   'reg.hint': 'Únete a la red de compensación QUADRA',
@@ -562,6 +567,11 @@ const EN: Record<string, string> = {
   'login.demo': 'Demo: admin@quadra.com / admin1234 — toyosa@quadra.com / demo1234',
   'login.err.creds': 'Incorrect email or password',
   'login.err.profile': 'Could not load profile',
+
+  // demo mode
+  'demo.enter': 'Explore demo',
+  'demo.banner': 'Demo mode — you are viewing fictitious data',
+  'demo.exit': 'Exit demo',
 
   // register
   'reg.title': 'Register your company',

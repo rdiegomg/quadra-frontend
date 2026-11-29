@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { DemoService } from '../../core/demo.service';
 import { I18nService, TranslatePipe } from '../../core/i18n';
 import { ThemeService } from '../../core/theme.service';
 import { environment } from '../../../environments/environment';
@@ -34,6 +35,7 @@ export class LoginComponent {
   protected readonly auth = inject(AuthService);
   protected readonly i18n = inject(I18nService);
   private readonly theme = inject(ThemeService);
+  protected readonly demo = inject(DemoService);
 
   readonly demoMode = environment.demoMode;
   readonly loading = signal(false);
@@ -47,6 +49,12 @@ export class LoginComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
   });
+
+  constructor() {
+    if (this.demo.isDemo()) {
+      this.form.patchValue({ email: 'sofia@quadra.com', password: 'demo1234' });
+    }
+  }
 
   submit(): void {
     if (this.form.invalid) return;

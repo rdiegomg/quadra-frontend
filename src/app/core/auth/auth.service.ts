@@ -2,10 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { apiBase } from '../api-base';
 import { User } from '../models';
 
-const TOKEN_KEY = 'quadra_token';
+export const TOKEN_KEY = 'quadra_token';
 
 export interface RegisterPayload {
   company_name: string;
@@ -24,7 +24,9 @@ interface TokenResponse {
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly api = environment.apiUrl;
+  private get api(): string {
+    return apiBase();
+  }
 
   private readonly currentUserSignal = signal<User | null>(null);
   readonly currentUser = this.currentUserSignal.asReadonly();

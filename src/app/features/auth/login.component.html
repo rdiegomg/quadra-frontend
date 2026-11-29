@@ -62,7 +62,7 @@
           {{ 'login.noaccount' | t }}
           <a routerLink="/register">{{ 'login.create' | t }}</a>
         </p>
-        @if (demoMode) {
+        @if (demoMode || demo.isDemo()) {
           <p class="demo-hint">
             {{ 'login.demo' | t }}
           </p>
