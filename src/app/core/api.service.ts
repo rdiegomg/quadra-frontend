@@ -7,19 +7,16 @@ import {
   AdminProposal,
   Chain,
   Company,
-  CompanySummary,
   CompensationProposal,
   Cycle,
   ImportResult,
   MyChain,
-  MyNetwork,
   NetworkGraph,
   NetworkStatistics,
   Obligation,
   ObligationCreate,
   ObligationEvent,
   ObligationStatus,
-  Opportunity,
   PaymentScheduleItem,
   ProposalState,
   Sector,
@@ -41,10 +38,6 @@ export class ApiService {
     return this.http.get<Company>(`${this.api}/companies/me`);
   }
 
-  getMySummary(): Observable<CompanySummary> {
-    return this.http.get<CompanySummary>(`${this.api}/companies/me/summary`);
-  }
-
   getMyProposal(): Observable<CompensationProposal | null> {
     return this.http.get<CompensationProposal | null>(
       `${this.api}/companies/me/proposal`,
@@ -55,20 +48,12 @@ export class ApiService {
     return this.http.get<MyChain[]>(`${this.api}/companies/me/chains`);
   }
 
-  getMyNetwork(): Observable<MyNetwork> {
-    return this.http.get<MyNetwork>(`${this.api}/companies/me/network`);
-  }
-
   respondToProposal(id: number, action: 'accept' | 'reject'): Observable<ProposalState> {
     return this.http.post<ProposalState>(`${this.api}/proposals/${id}/respond`, { action });
   }
 
   getActa(id: number): Observable<Acta> {
     return this.http.get<Acta>(`${this.api}/proposals/${id}/acta`);
-  }
-
-  getMyOpportunities(): Observable<Opportunity[]> {
-    return this.http.get<Opportunity[]>(`${this.api}/companies/me/opportunities`);
   }
 
   importObligationsCsv(file: File): Observable<ImportResult> {

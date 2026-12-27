@@ -1,15 +1,14 @@
-import { DatePipe, DecimalPipe, KeyValuePipe, PercentPipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ApiService } from '../../core/api.service';
+import { DayPipe, MoneyPipe, decimal, money, percent } from '../../core/format';
 import { I18nService, TranslatePipe } from '../../core/i18n';
+import { CountComponent } from '../../shared/count.component';
 import {
   AdminProposal,
   Chain,
@@ -21,21 +20,25 @@ import {
   SimulationResult,
 } from '../../core/models';
 
+interface TopRow {
+  name: string;
+  text: string;
+  share: number;
+}
+
 @Component({
   selector: 'app-admin-dashboard',
   imports: [
     DatePipe,
-    DecimalPipe,
-    KeyValuePipe,
-    PercentPipe,
-    MatButtonModule,
-    MatCardModule,
+    NgTemplateOutlet,
     MatFormFieldModule,
-    MatIconModule,
     MatProgressSpinnerModule,
     MatSelectModule,
     MatTabsModule,
     MatTableModule,
+    CountComponent,
+    DayPipe,
+    MoneyPipe,
     TranslatePipe,
   ],
   templateUrl: './admin-dashboard.component.html',
@@ -86,6 +89,30 @@ export class AdminDashboardComponent {
       },
       error: () => this.simulating.set(false),
     });
+  }
+
+  /** Filas de los tres rankings: la barra es proporcional al valor más alto de la lista. */
+  protected topRows(list: { company_name: string; amount: string }[]): TopRow[] {
+    const top = Math.max(...list.map((r) => this.asNumber(r.amount)), 1);
+    return list.map((r) => ({
+      name: r.company_name,
+      text: money(this.asNumber(r.amount), this.i18n.lang()),
+      share: (100 * this.asNumber(r.amount)) / top,
+    }));
+  }
+
+  protected sectorRows(bySector: Record<string, number>): TopRow[] {
+    const list = Object.entries(bySector).sort((a, b) => b[1] - a[1]);
+    const top = Math.max(...list.map(([, n]) => n), 1);
+    return list.map(([name, n]) => ({ name, text: String(n), share: (100 * n) / top }));
+  }
+
+  protected percent(value: string): string {
+    return percent(this.asNumber(value), this.i18n.lang());
+  }
+
+  protected decimal(value: string): string {
+    return decimal(this.asNumber(value), this.i18n.lang());
   }
 
   asNumber(value: string | undefined): number {

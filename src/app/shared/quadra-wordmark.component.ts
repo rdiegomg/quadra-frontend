@@ -1,0 +1,28 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+/** Palabra QUADRA del logo, en vectores. Toma el color del texto (currentColor). */
+@Component({
+  selector: 'app-quadra-wordmark',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <svg viewBox="50 -14 4146 894" fill="currentColor" aria-hidden="true">
+      <path transform="translate(0 700) scale(1 -1)" d="M338 -14Q206 -14 128.0 58.5Q50 131 50 266V434Q50 569 128.0 641.5Q206 714 338 714Q470 714 548.0 641.5Q626 569 626 434V266Q626 131 548.0 58.5Q470 -14 338 -14ZM338 104Q412 104 453.0 147.0Q494 190 494 262V438Q494 510 453.0 553.0Q412 596 338 596Q265 596 223.5 553.0Q182 510 182 438V262Q182 190 223.5 147.0Q265 104 338 104ZM384 -180Q335 -180 304.5 -149.5Q274 -119 274 -68V0H402V-48Q402 -78 430 -78H489V-180Z" />
+      <path transform="translate(736 700) scale(1 -1)" d="M336 -14Q250 -14 188.5 17.5Q127 49 94.5 107.5Q62 166 62 246V700H194V242Q194 178 230.5 141.0Q267 104 336 104Q405 104 441.5 141.0Q478 178 478 242V700H610V246Q610 166 577.5 107.5Q545 49 483.5 17.5Q422 -14 336 -14Z" />
+      <path transform="translate(1468 700) scale(1 -1)" d="M18 0 202 700H432L616 0H480L442 154H192L154 0ZM223 276H411L326 617H308Z" />
+      <path transform="translate(2162 700) scale(1 -1)" d="M46 0V116H138V584H46V700H334Q475 700 548.5 628.5Q622 557 622 416V284Q622 143 548.5 71.5Q475 0 334 0ZM270 120H336Q416 120 453.0 162.0Q490 204 490 280V420Q490 497 453.0 538.5Q416 580 336 580H270Z" />
+      <path transform="translate(2888 700) scale(1 -1)" d="M66 0V700H370Q436 700 485.0 677.0Q534 654 561.0 612.0Q588 570 588 513V501Q588 438 558.0 399.0Q528 360 484 342V324Q524 322 546.0 296.5Q568 271 568 229V0H436V210Q436 234 423.5 249.0Q411 264 382 264H198V0ZM198 384H356Q403 384 429.5 409.5Q456 435 456 477V487Q456 529 430.0 554.5Q404 580 356 580H198Z" />
+      <path transform="translate(3580 700) scale(1 -1)" d="M18 0 202 700H432L616 0H480L442 154H192L154 0ZM223 276H411L326 617H308Z" />
+    </svg>
+  `,
+  styles: `
+    :host {
+      display: block;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  `,
+})
+export class QuadraWordmarkComponent {}

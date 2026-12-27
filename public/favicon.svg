@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 740 740" fill="none" stroke-width="84" stroke-linecap="round">
+  <style>.i{stroke:#17191d}.s{stroke:#3b3f46}@media (prefers-color-scheme:dark){.i{stroke:#fff}.s{stroke:#c9cdd2}}</style>
+  <path class="i" d="M47 278A300 300 0 0 1 278 47"/>
+  <path class="s" d="M402 47A300 300 0 0 1 633 278"/>
+  <path stroke="#d48d67" d="M278 633A300 300 0 0 1 47 402"/>
+  <path stroke="#a85a39" d="M633 402A300 300 0 0 1 402 633M550 550L656 656"/>
+</svg>

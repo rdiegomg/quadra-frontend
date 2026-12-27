@@ -1,6 +1,10 @@
-// QUADRA brand theme — cobre/terracota del logo sobre neutros.
-// Paleta primaria cercana al cobre del logo; overrides finos en styles.css.
+// Base de Angular Material. Los colores finales los fijan los tokens de styles.css.
 @use '@angular/material' as mat;
+
+$type: (
+  plain-family: "'Mona Sans Variable', system-ui, sans-serif",
+  brand-family: "'Mona Sans Variable', system-ui, sans-serif",
+);
 
 html {
   height: 100%;
@@ -11,7 +15,7 @@ html {
         primary: mat.$orange-palette,
         tertiary: mat.$azure-palette,
       ),
-      typography: Roboto,
+      typography: $type,
       density: 0,
     )
   );
@@ -25,21 +29,14 @@ html.dark-theme {
         primary: mat.$orange-palette,
         tertiary: mat.$azure-palette,
       ),
-      typography: Roboto,
+      typography: $type,
       density: 0,
     )
   );
 }
 
 body {
-  color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
   margin: 0;
-  height: 100%;
-}
-
-html.dark-theme body {
-  color-scheme: dark;
+  min-height: 100%;
 }

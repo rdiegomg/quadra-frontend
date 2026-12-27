@@ -1,67 +1,45 @@
-import { Component, computed, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { DemoService } from '../../core/demo.service';
-import { TranslatePipe } from '../../core/i18n';
-import { ThemeService } from '../../core/theme.service';
-import { environment } from '../../../environments/environment';
+import { I18nService } from '../../core/i18n';
+import { SeenDirective } from '../../shared/motion';
+import { QuadraWordmarkComponent } from '../../shared/quadra-wordmark.component';
+import { Ring3dComponent } from '../../shared/ring-3d/ring-3d.component';
+import { RingFieldComponent } from '../../shared/ring-field.component';
+import { ActaSheetComponent } from './acta-sheet.component';
+import { CeilingComponent } from './ceiling.component';
+import { CircleComponent } from './circle.component';
+import { LANDING } from './landing.content';
+import { SectorsComponent } from './sectors.component';
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, MatButtonModule, MatIconModule, TranslatePipe],
+  imports: [
+    NgTemplateOutlet,
+    RouterLink,
+    ActaSheetComponent,
+    CeilingComponent,
+    CircleComponent,
+    QuadraWordmarkComponent,
+    Ring3dComponent,
+    RingFieldComponent,
+    SectorsComponent,
+    SeenDirective,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })
 export class LandingComponent {
   protected readonly auth = inject(AuthService);
-  protected readonly theme = inject(ThemeService);
-  protected readonly demo = inject(DemoService);
-  readonly demoMode = environment.demoMode;
+  private readonly i18n = inject(I18nService);
 
-  readonly logoSrc = computed(() =>
-    this.theme.isDark() ? 'assets/logo-dark.jpeg' : 'assets/logo-light.png',
-  );
-
-  readonly homeLink = computed(() =>
-    this.auth.isAdmin() ? '/admin' : '/dashboard',
-  );
-
-  readonly chips = [
-    'landing.chip1',
-    'landing.chip2',
-    'landing.chip3',
-    'landing.chip4',
-  ];
-
-
-  readonly benefits = [
-    { icon: 'account_balance_wallet', titleKey: 'landing.b1.t', textKey: 'landing.b1.x' },
-    { icon: 'handshake', titleKey: 'landing.b2.t', textKey: 'landing.b2.x' },
-    { icon: 'gavel', titleKey: 'landing.b3.t', textKey: 'landing.b3.x' },
-    { icon: 'lock', titleKey: 'landing.b4.t', textKey: 'landing.b4.x' },
-  ];
-
-  readonly steps = [
-    { icon: 'upload_file', titleKey: 'landing.step1.t', textKey: 'landing.step1.x' },
-    { icon: 'hub', titleKey: 'landing.step2.t', textKey: 'landing.step2.x' },
-    { icon: 'notifications', titleKey: 'landing.step3.t', textKey: 'landing.step3.x' },
-    { icon: 'card_membership', titleKey: 'landing.step4.t', textKey: 'landing.step4.x' },
-  ];
-
-  readonly sectorChips = [
-    'landing.sector1',
-    'landing.sector2',
-    'landing.sector3',
-    'landing.sector4',
-    'landing.sector5',
-  ];
-
-  readonly diffs = [
-    { icon: 'money_off', titleKey: 'landing.d1.t', textKey: 'landing.d1.x' },
-    { icon: 'sell', titleKey: 'landing.d2.t', textKey: 'landing.d2.x' },
-    { icon: 'support_agent', titleKey: 'landing.d3.t', textKey: 'landing.d3.x' },
-    { icon: 'visibility_off', titleKey: 'landing.d4.t', textKey: 'landing.d4.x' },
-  ];
+  protected readonly copy = computed(() => LANDING[this.i18n.lang()]);
+  /** El título partido en dos para pintar solo el final. */
+  protected readonly headline = computed(() => {
+    const { title, accent } = this.copy().hero;
+    return title.slice(0, title.length - accent.length);
+  });
+  protected readonly homeLink = computed(() => (this.auth.isAdmin() ? '/admin' : '/dashboard'));
 }

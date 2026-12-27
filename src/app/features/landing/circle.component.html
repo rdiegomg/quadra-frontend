@@ -1,0 +1,79 @@
+<div class="intro">
+  <h2>{{ copy().title }}</h2>
+  <p>{{ copy().text }} {{ settle() }}</p>
+</div>
+
+<div class="layout" appSeen (appSeen)="play()">
+  <div class="picture">
+    <div class="map" [class.done]="done()" aria-hidden="true">
+      <svg viewBox="0 0 1000 1000" fill="none">
+        @for (d of debts(); track $index) {
+          <g [class.paid]="done() && d.after === 0" [class.active]="active() === $index">
+            <path class="line" [style.--i]="$index" pathLength="1" [attr.d]="d.line" />
+            <path class="tip" [attr.transform]="d.tip" d="M-19 -21L13 0L-19 21Z" />
+          </g>
+        }
+      </svg>
+      @for (d of debts(); track $index) {
+        <div class="company at-{{ $index }}">
+          <mat-icon>{{ d.icon }}</mat-icon>
+          <strong>{{ d.debtor }}</strong>
+        </div>
+        <p
+          class="debt by-{{ $index }}"
+          [class.paid]="done() && d.after === 0"
+          [class.active]="active() === $index"
+        >
+          @if (done() && d.after === 0) {
+            {{ copy().paid }}
+          } @else {
+            {{ done() ? copy().left : copy().owes }}
+            <b><app-count [value]="done() ? d.after : d.amount" [duration]="1200" /></b>
+          }
+        </p>
+      }
+    </div>
+    <div class="segmented" role="group" [attr.aria-label]="copy().choose">
+      <button type="button" [attr.aria-pressed]="!done()" (click)="show(false)">
+        {{ copy().before }}
+      </button>
+      <button type="button" [attr.aria-pressed]="done()" (click)="show(true)">
+        {{ copy().after }}
+      </button>
+    </div>
+  </div>
+
+  <table (mouseleave)="active.set(null)">
+    <thead>
+      <tr>
+        <th scope="col">{{ copy().who }}</th>
+        <th scope="col">{{ copy().was }}</th>
+        <th scope="col">{{ copy().cut }}</th>
+        <th scope="col">{{ copy().rest }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of debts(); track $index) {
+        <tr (mouseenter)="active.set($index)">
+          <th scope="row">
+            {{ d.debtor }} <span>{{ copy().owesTo }}</span> {{ d.creditor }}
+            <i class="bar" aria-hidden="true"
+              ><b class="grow" [style.width.%]="100 * d.share"></b
+            ></i>
+          </th>
+          <td [attr.data-label]="copy().was">{{ bs(d.amount) }}</td>
+          <td class="cut" [attr.data-label]="copy().cut">− {{ bs(result.perDebt) }}</td>
+          <td class="rest" [attr.data-label]="copy().rest">{{ bs(d.after) }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ copy().total }}</th>
+        <td [attr.data-label]="copy().was">{{ bs(result.before) }}</td>
+        <td class="cut" [attr.data-label]="copy().cut">− {{ bs(result.cancelled) }}</td>
+        <td class="rest" [attr.data-label]="copy().rest">{{ bs(result.after) }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

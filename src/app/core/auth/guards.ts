@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router, UrlTree } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs';
+import { isDemoMode } from '../api-base';
 import { AuthService } from './auth.service';
 
 type GuardResult = boolean | UrlTree | Observable<boolean | UrlTree>;
@@ -13,7 +14,8 @@ function loadUserOrRedirect(): GuardResult {
   if (auth.currentUser()) return true;
   return auth.loadCurrentUser().pipe(
     map(() => true as boolean | UrlTree),
-    catchError(() => of(router.createUrlTree(['/login']))),
+    // Una visita a la demo que venció se abre de nuevo sola.
+    catchError(() => of(router.createUrlTree([isDemoMode() ? '/demo' : '/login']))),
   );
 }
 

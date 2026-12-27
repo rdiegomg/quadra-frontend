@@ -1,0 +1,351 @@
+:host {
+  display: block;
+}
+
+.intro {
+  max-width: 860px;
+}
+
+.intro p {
+  max-width: 74ch;
+  margin: 16px 0 0;
+  color: var(--q-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
+
+/* ---- El dibujo ---- */
+.picture {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.map {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.line {
+  stroke: var(--q-text);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition:
+    stroke 400ms ease,
+    stroke-width 200ms ease;
+}
+
+.tip {
+  fill: var(--q-text);
+  transition: fill 400ms ease;
+}
+
+.active .line {
+  stroke: var(--q-orange);
+  stroke-width: 14;
+}
+
+.active .tip {
+  fill: var(--q-orange);
+}
+
+/* Una deuda en cero deja de unir a las dos empresas */
+.paid .line {
+  stroke: var(--q-rest);
+}
+
+.paid .tip {
+  fill: var(--q-rest);
+}
+
+.waits:not(.seen) .line {
+  opacity: 0;
+}
+
+.seen .line {
+  animation: draw 620ms var(--q-ease-in-out) calc(var(--i) * 260ms) backwards;
+}
+
+.seen .tip {
+  animation: show 200ms ease 500ms backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.company {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  translate: -50% -50%;
+}
+
+.company mat-icon {
+  box-sizing: content-box;
+  width: 28px;
+  height: 28px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--q-ink);
+  color: #fff;
+  font-size: 28px;
+}
+
+:host-context(html.dark-theme) .company mat-icon {
+  background: var(--q-panel-2);
+}
+
+.company strong {
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.at-0 {
+  top: 15%;
+  left: 50%;
+}
+
+.at-1 {
+  top: 52%;
+  left: 83%;
+}
+
+.at-2 {
+  top: 87%;
+  left: 50%;
+}
+
+.at-3 {
+  top: 52%;
+  left: 17%;
+}
+
+/* Cada monto va por fuera, al medio de su flecha */
+.debt {
+  position: absolute;
+  margin: 0;
+  color: var(--q-muted);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  transition: color 300ms ease;
+}
+
+.debt b {
+  display: block;
+  color: var(--q-text);
+  font-size: 1.1875rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.debt.active b {
+  color: var(--q-accent-text);
+}
+
+.debt.paid {
+  max-width: 6em;
+  color: var(--q-positive);
+  font-weight: 560;
+}
+
+.by-0,
+.by-3 {
+  bottom: 76%;
+}
+
+.by-1,
+.by-2 {
+  top: 78%;
+}
+
+.by-0,
+.by-1 {
+  left: 73%;
+}
+
+.by-2,
+.by-3 {
+  right: 73%;
+  text-align: right;
+}
+
+/* ---- La cuenta ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 0 12px 20px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+thead th {
+  padding-block: 0 12px;
+  color: var(--q-muted);
+  font-size: 0.9375rem;
+  font-weight: 450;
+}
+
+tbody tr,
+tfoot tr {
+  border-top: 1px solid var(--q-line);
+}
+
+tbody th,
+tfoot th {
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+tbody th span {
+  color: var(--q-muted);
+  font-weight: 450;
+}
+
+.bar {
+  display: block;
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: var(--q-radius-pill);
+  background: var(--q-rest);
+}
+
+.bar b {
+  display: block;
+  height: 100%;
+  background: var(--q-orange);
+}
+
+.cut {
+  color: var(--q-accent-text);
+  font-weight: 560;
+}
+
+.rest {
+  font-size: 1.1875rem;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+
+tfoot tr {
+  border-top: 2px solid var(--q-text);
+}
+
+tfoot td {
+  font-size: 1.1875rem;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+
+@media (hover: hover) {
+  tbody tr {
+    transition: background-color 160ms ease;
+  }
+
+  tbody tr:hover {
+    background: linear-gradient(var(--q-tint), var(--q-tint)) content-box;
+  }
+}
+
+@media (max-width: 1060px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .debt,
+  .company strong {
+    font-size: 0.875rem;
+  }
+
+  .debt b {
+    font-size: 1rem;
+  }
+
+  .company mat-icon {
+    width: 22px;
+    height: 22px;
+    padding: 11px;
+    font-size: 22px;
+  }
+
+  table,
+  tbody,
+  tfoot {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+
+  tbody th,
+  tfoot th {
+    grid-column: 1 / -1;
+    padding: 0 0 10px;
+  }
+
+  td {
+    padding: 0;
+    text-align: left;
+  }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--q-muted);
+    font-size: 0.875rem;
+    font-weight: 450;
+    letter-spacing: 0;
+  }
+}

@@ -1,26 +1,23 @@
 import { Injectable, signal } from '@angular/core';
 
-const THEME_KEY = 'quadra_theme';
+const THEME_KEY = 'quadra-theme';
 
+/** Quadra se muestra en claro; el modo oscuro es una elección de cada persona y se recuerda. */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   readonly isDark = signal(false);
 
   constructor() {
-    const saved = localStorage.getItem(THEME_KEY);
-    const prefersDark =
-      saved === 'dark' ||
-      (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    this.setDark(prefersDark);
+    this.apply(localStorage.getItem(THEME_KEY) === 'dark');
   }
 
   toggle(): void {
-    this.setDark(!this.isDark());
+    this.apply(!this.isDark());
+    localStorage.setItem(THEME_KEY, this.isDark() ? 'dark' : 'light');
   }
 
-  private setDark(dark: boolean): void {
+  private apply(dark: boolean): void {
     this.isDark.set(dark);
     document.documentElement.classList.toggle('dark-theme', dark);
-    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
   }
 }

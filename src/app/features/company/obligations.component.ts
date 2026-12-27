@@ -1,8 +1,7 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -14,6 +13,8 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../core/api.service';
+import { MoneyPipe } from '../../core/format';
+import { apiError } from '../../core/api-error';
 import { I18nService, TranslatePipe } from '../../core/i18n';
 import { ImportDialogComponent } from './import-dialog.component';
 import {
@@ -39,9 +40,7 @@ const CLOSABLE: ObligationStatus[] = ['PENDING', 'PARTIAL', 'OVERDUE'];
   imports: [
     ReactiveFormsModule,
     DatePipe,
-    DecimalPipe,
     NgTemplateOutlet,
-    MatCardModule,
     MatTabsModule,
     MatTableModule,
     MatButtonModule,
@@ -52,6 +51,7 @@ const CLOSABLE: ObligationStatus[] = ['PENDING', 'PARTIAL', 'OVERDUE'];
     MatExpansionModule,
     MatSnackBarModule,
     MatDialogModule,
+    MoneyPipe,
     TranslatePipe,
   ],
   templateUrl: './obligations.component.html',
@@ -89,13 +89,19 @@ export class ObligationsComponent {
     payment_frequency: ['ONE_TIME' as PaymentFrequency, Validators.required],
   });
 
+  /** Si se llega desde una oportunidad, el formulario aparece abierto y con los datos puestos. */
+  protected prefilled = false;
+
   constructor() {
     this.reload();
     // Prellenado desde una "Oportunidad" del dashboard (eslabon faltante).
     const q = this.route.snapshot.queryParamMap;
     const nit = q.get('nit');
     const direction = q.get('direction');
-    if (nit) this.form.patchValue({ counterparty_nit: nit });
+    if (nit) {
+      this.form.patchValue({ counterparty_nit: nit });
+      this.prefilled = true;
+    }
     if (direction === 'payable' || direction === 'receivable') {
       this.form.patchValue({
         direction: direction.toUpperCase() as 'PAYABLE' | 'RECEIVABLE',
@@ -112,11 +118,19 @@ export class ObligationsComponent {
     return CLOSABLE.includes(o.status);
   }
 
-  dueLabel(o: Obligation): string {
+  private daysLeft(o: Obligation): number {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const due = new Date(o.due_date + 'T00:00:00');
-    const days = Math.round((due.getTime() - today.getTime()) / 86400000);
+    return Math.round((due.getTime() - today.getTime()) / 86400000);
+  }
+
+  isLate(o: Obligation): boolean {
+    return this.OPEN_STATUSES.includes(o.status) && this.daysLeft(o) < 0;
+  }
+
+  dueLabel(o: Obligation): string {
+    const days = this.daysLeft(o);
     if (days === 0) return this.i18n.t('due.today');
     if (days === 1) return this.i18n.t('due.tomorrow');
     if (days > 1) return this.i18n.t('due.in', { days });
@@ -174,7 +188,7 @@ export class ObligationsComponent {
         this.reload();
       },
       error: (err) =>
-        this.snack.open(err.error?.detail ?? this.i18n.t('ob.err.cancel'), 'OK', {
+        this.snack.open(apiError(err, this.i18n.t('ob.err.cancel')), 'OK', {
           duration: 4000,
         }),
     });
@@ -189,7 +203,7 @@ export class ObligationsComponent {
         this.reload();
       },
       error: (err) =>
-        this.snack.open(err.error?.detail ?? this.i18n.t('ob.err.update'), 'OK', {
+        this.snack.open(apiError(err, this.i18n.t('ob.err.update')), 'OK', {
           duration: 4000,
         }),
     });
@@ -205,7 +219,7 @@ export class ObligationsComponent {
             duration: 3000,
           }),
         error: (err) =>
-          this.snack.open(err.error?.detail ?? this.i18n.t('ob.err.doc'), 'OK', {
+          this.snack.open(apiError(err, this.i18n.t('ob.err.doc')), 'OK', {
             duration: 4000,
           }),
       });
@@ -249,7 +263,7 @@ export class ObligationsComponent {
         },
         error: (err) => {
           this.saving.set(false);
-          this.snack.open(err.error?.detail ?? this.i18n.t('ob.err.create'), 'OK', {
+          this.snack.open(apiError(err, this.i18n.t('ob.err.create')), 'OK', {
             duration: 4000,
           });
         },
@@ -258,9 +272,5 @@ export class ObligationsComponent {
 
   counterpartyOf(o: Obligation, view: 'receivable' | 'payable') {
     return view === 'receivable' ? o.debtor : o.creditor;
-  }
-
-  asNumber(value: string): number {
-    return parseFloat(value);
   }
 }

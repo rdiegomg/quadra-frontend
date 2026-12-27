@@ -1,4 +1,3 @@
-import { DecimalPipe } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -11,13 +10,13 @@ import {
   signal,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import cytoscape, { Core, NodeSingular, StylesheetJson } from 'cytoscape';
 import { forkJoin } from 'rxjs';
 import { ApiService } from '../../core/api.service';
+import { MoneyPipe } from '../../core/format';
 import { TranslatePipe } from '../../core/i18n';
 import { ThemeService } from '../../core/theme.service';
 import { Cycle, NetworkGraph } from '../../core/models';
@@ -33,12 +32,11 @@ interface NodeDetail {
 @Component({
   selector: 'app-network',
   imports: [
-    DecimalPipe,
     MatButtonModule,
-    MatCardModule,
     MatFormFieldModule,
     MatIconModule,
     MatSelectModule,
+    MoneyPipe,
     TranslatePipe,
   ],
   templateUrl: './network.component.html',
@@ -206,6 +204,8 @@ export class NetworkComponent implements AfterViewInit, OnDestroy {
       maxZoom: 3,
     });
 
+    this.cy.on('mouseover', 'node', (evt) => evt.target.addClass('named'));
+    this.cy.on('mouseout', 'node', (evt) => evt.target.removeClass('named'));
     this.cy.on('tap', 'node', (evt) => {
       const node = evt.target as NodeSingular;
       let receivable = 0;
@@ -234,48 +234,71 @@ export class NetworkComponent implements AfterViewInit, OnDestroy {
       name: 'cose',
       animate,
       animationDuration: 600,
-      nodeRepulsion: () => 9000,
-      idealEdgeLength: () => 90,
+      nodeRepulsion: () => 16000,
+      idealEdgeLength: () => 110,
       componentSpacing: 70,
       padding: 30,
     } as cytoscape.LayoutOptions;
   }
 
   private stylesheet(dark: boolean): StylesheetJson {
-    const textColor = dark ? '#e6e9f2' : '#2a2f3d';
-    const labelBg = dark ? 'rgba(27,30,41,0.75)' : 'rgba(255,255,255,0.75)';
-    const edgeColor = dark ? '#4d566d' : '#c3c9d8';
+    // Cytoscape dibuja en canvas y no lee variables CSS: son los valores de styles.css.
+    const textColor = dark ? '#f6f5f4' : '#17181c';
+    const labelBg = dark ? 'rgba(34,35,41,0.8)' : 'rgba(255,255,255,0.8)';
+    const edgeColor = dark ? '#4a4d56' : '#d0ccc9';
+    const orange = dark ? '#d58d67' : '#a95a39';
+    const orangeSoft = dark ? '#b26a48' : '#d58d67';
+    // Las empresas con más vínculos se ven más grandes.
+    const size = (n: NodeSingular) => 13 + 2 * Math.min(n.degree(false), 8);
     return [
-      {
-        selector: '.faded',
-        style: { opacity: 0.12, 'text-opacity': 0 },
-      },
       {
         selector: 'node',
         style: {
-          'background-color': dark ? '#8fa2c7' : '#5f6b85',
+          'background-color': '#8b8784',
           label: 'data(label)',
-          'font-size': 8,
+          'font-family': 'Mona Sans Variable, sans-serif',
+          // Con la red entera a la vista los nombres se pisan: aparecen al acercar, al resaltar o al señalar.
+          'font-size': 11,
+          'min-zoomed-font-size': 20,
           color: textColor,
           'text-valign': 'bottom',
           'text-margin-y': 4,
           'text-wrap': 'ellipsis',
-          'text-max-width': '80px',
+          'text-max-width': '120px',
           'text-background-color': labelBg,
           'text-background-opacity': 1,
           'text-background-padding': '2px',
           'text-background-shape': 'roundrectangle',
-          width: 16,
-          height: 16,
+          width: size,
+          height: size,
         },
       },
       {
         selector: 'node.in-cycle',
-        style: { 'background-color': '#b5653f', width: 19, height: 19 },
+        style: { 'background-color': orangeSoft },
+      },
+      {
+        selector: 'node.named',
+        style: {
+          'font-size': 15,
+          'min-zoomed-font-size': 0,
+          'text-opacity': 1,
+          'text-max-width': '240px',
+          'z-index': 30,
+        },
       },
       {
         selector: 'node.hl',
-        style: { 'background-color': '#e07b39', width: 24, height: 24, opacity: 1, 'text-opacity': 1 },
+        style: {
+          'background-color': orange,
+          width: 26,
+          height: 26,
+          opacity: 1,
+          'text-opacity': 1,
+          'font-size': 15,
+          'min-zoomed-font-size': 0,
+          'z-index': 20,
+        },
       },
       {
         selector: 'edge',
@@ -290,10 +313,14 @@ export class NetworkComponent implements AfterViewInit, OnDestroy {
         },
       },
       {
+        selector: '.faded',
+        style: { opacity: 0.12, 'text-opacity': 0 },
+      },
+      {
         selector: 'edge.hl',
         style: {
-          'line-color': '#e07b39',
-          'target-arrow-color': '#e07b39',
+          'line-color': orange,
+          'target-arrow-color': orange,
           'arrow-scale': 1.2,
           opacity: 1,
           'z-index': 10,

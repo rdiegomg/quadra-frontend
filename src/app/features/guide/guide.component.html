@@ -1,0 +1,87 @@
+<div class="page guide">
+  <header>
+    <h1>{{ copy().title }}</h1>
+    <p>{{ copy().intro }}</p>
+  </header>
+
+  <nav [attr.aria-label]="copy().index">
+    <p>{{ copy().index }}</p>
+    <ul>
+      @for (s of index(); track s.id) {
+        <li>
+          <a routerLink="." [fragment]="s.id" [attr.aria-current]="reading() === s.id ? 'location' : null">{{ s.title }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <article>
+    <section id="problema">
+      <h2>{{ copy().problem.title }}</h2>
+      <p>{{ copy().problem.text }}</p>
+      <p>{{ copy().problem.example }}</p>
+      <ul class="debts" appSeen>
+        @for (d of debts(); track d.text) {
+          <li [style.--i]="$index">
+            <span>{{ d.text }}</span>
+            <span class="left">{{ d.left }}</span>
+            <div class="bar" aria-hidden="true">
+              <span class="whole" [style.width.%]="d.whole"></span>
+              <span class="cut" [style.width.%]="d.cut">{{ perDebt() }}</span>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section id="como-funciona">
+      <h2>{{ copy().steps.title }}</h2>
+      <ol>
+        @for (s of copy().steps.items; track s.title) {
+          <li>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="conceptos">
+      <h2>{{ copy().concepts.title }}</h2>
+      <dl>
+        @for (c of copy().concepts.items; track c.title) {
+          <div>
+            <dt>{{ c.title }}</dt>
+            <dd>{{ c.text }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <section id="pantallas">
+      <h2>{{ copy().tour.title }}</h2>
+      @for (t of copy().tour.items; track t.title) {
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+      }
+    </section>
+
+    <section id="privacidad">
+      <h2>{{ copy().privacy.title }}</h2>
+      <ul class="bullets">
+        @for (p of copy().privacy.items; track p) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+    </section>
+
+    <section id="preguntas">
+      <h2>{{ copy().faq.title }}</h2>
+      @for (q of copy().faq.items; track q.title) {
+        <h3>{{ q.title }}</h3>
+        <p>{{ q.text }}</p>
+      }
+    </section>
+
+  </article>
+</div>

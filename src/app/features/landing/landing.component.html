@@ -1,127 +1,130 @@
-<div class="landing">
-  <section class="hero">
-    <img [src]="logoSrc()" alt="QUADRA" class="hero-logo" />
-    <h1>{{ 'landing.hero1' | t }}<br /><span>{{ 'landing.hero2' | t }}</span></h1>
-    <p class="hero-sub">
-      {{ 'landing.sub' | t }}
-    </p>
-    <div class="hero-cta">
-      @if (auth.isAuthenticated()) {
-        <a mat-flat-button [routerLink]="homeLink()">
-          <mat-icon>dashboard</mat-icon> {{ 'landing.cta.panel' | t }}
-        </a>
-      } @else {
-        <a mat-flat-button routerLink="/register">
-          <mat-icon>business</mat-icon> {{ 'landing.cta.register' | t }}
-        </a>
-        <a mat-stroked-button routerLink="/login">{{ 'landing.cta.login' | t }}</a>
-      }
-      <button mat-stroked-button class="demo-btn" (click)="demo.enter()">
-        <mat-icon>play_circle</mat-icon> {{ 'demo.enter' | t }}
-      </button>
-    </div>
-    <div class="hero-chips">
-      @for (c of chips; track c) {
-        <span class="chip"><mat-icon>check_circle</mat-icon>{{ c | t }}</span>
-      }
-    </div>
-  </section>
-
-  <section class="how">
-    <h2>{{ 'landing.benefits' | t }}</h2>
-    <div class="steps">
-      @for (b of benefits; track b.icon) {
-        <div class="step-card">
-          <div class="step-icon"><mat-icon>{{ b.icon }}</mat-icon></div>
-          <h3>{{ b.titleKey | t }}</h3>
-          <p>{{ b.textKey | t }}</p>
-        </div>
-      }
-    </div>
-  </section>
-
-  <section class="how">
-    <h2>{{ 'landing.how' | t }}</h2>
-    <div class="steps">
-      @for (s of steps; track s.icon) {
-        <div class="step-card">
-          <div class="step-icon"><mat-icon>{{ s.icon }}</mat-icon></div>
-          <h3>{{ s.titleKey | t }}</h3>
-          <p>{{ s.textKey | t }}</p>
-        </div>
-      }
-    </div>
-  </section>
-
-  <section class="whom">
-    <h2>{{ 'landing.whom' | t }}</h2>
-    <p class="whom-sub">{{ 'landing.whomSub' | t }}</p>
-    <div class="sector-chips">
-      @for (sec of sectorChips; track sec) {
-        <span class="sector-chip">{{ sec | t }}</span>
-      }
-      <span class="sector-chip more">{{ 'landing.sectorMore' | t }}</span>
-    </div>
-  </section>
-
-  <section class="how">
-    <h2>{{ 'landing.diff' | t }}</h2>
-    <p class="section-sub">{{ 'landing.diffSub' | t }}</p>
-    <div class="steps">
-      @for (d of diffs; track d.icon) {
-        <div class="step-card">
-          <div class="step-icon"><mat-icon>{{ d.icon }}</mat-icon></div>
-          <h3>{{ d.titleKey | t }}</h3>
-          <p>{{ d.textKey | t }}</p>
-        </div>
-      }
-    </div>
-  </section>
-
-  <section class="why">
-    <h2>{{ 'landing.why' | t }}</h2>
-    <div class="why-grid">
-      <div class="why-card">
-        <mat-icon>visibility</mat-icon>
-        <h3>{{ 'landing.why.vision.t' | t }}</h3>
-        <p>{{ 'landing.why.vision.x' | t }}</p>
-      </div>
-      <div class="why-card">
-        <mat-icon>flag</mat-icon>
-        <h3>{{ 'landing.why.mision.t' | t }}</h3>
-        <p>{{ 'landing.why.mision.x' | t }}</p>
-      </div>
-      <div class="why-card">
-        <mat-icon>volunteer_activism</mat-icon>
-        <h3>{{ 'landing.why.valor.t' | t }}</h3>
-        <p>{{ 'landing.why.valor.x' | t }}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <h2>{{ 'landing.ctaEnd.t' | t }}</h2>
-    <p>{{ 'landing.ctaEnd.x' | t }}</p>
-    @if (!auth.isAuthenticated()) {
-      <div class="cta-actions">
-        <a mat-flat-button routerLink="/register">
-          <mat-icon>business</mat-icon> {{ 'landing.ctaEnd.btn' | t }}
-        </a>
-        <button mat-stroked-button class="demo-btn" (click)="demo.enter()">
-          <mat-icon>play_circle</mat-icon> {{ 'demo.enter' | t }}
-        </button>
-      </div>
+<ng-template #actions>
+  <div class="actions">
+    @if (auth.isAuthenticated()) {
+      <a class="q-btn" [routerLink]="homeLink()">{{ copy().hero.panel }}</a>
     } @else {
-      <a mat-flat-button [routerLink]="homeLink()">
-        <mat-icon>dashboard</mat-icon> {{ 'landing.cta.panel' | t }}
-      </a>
+      <a class="q-btn" routerLink="/register">{{ copy().hero.register }}</a>
     }
-  </section>
+    <a class="q-btn q-btn--ghost" routerLink="/demo">{{ copy().hero.demo }}</a>
+  </div>
+</ng-template>
 
-  <footer class="landing-footer">
-    <span>QUADRA · Santa Cruz de la Sierra, Bolivia</span>
-    @if (demoMode) {
-      <span class="demo-note">{{ 'landing.demo' | t }}</span>
-    }
-  </footer>
-</div>
+<section class="hero night">
+  <div class="wrap">
+    <div class="intro">
+      <h1>
+        {{ headline() }}<em>{{ copy().hero.accent }}</em>
+      </h1>
+      <p>{{ copy().hero.text }}</p>
+      <ng-container [ngTemplateOutlet]="actions" />
+    </div>
+    <app-ring-3d class="logo" [size]="0.38" />
+  </div>
+</section>
+
+<section>
+  <app-circle class="wrap" />
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>{{ copy().steps.title }}</h2>
+    <ol class="steps">
+      @for (s of copy().steps.items; track $index) {
+        <li>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+    <a class="q-btn q-btn--ghost" routerLink="/guia">{{ copy().steps.guide }}</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap acta">
+    <div>
+      <h2>{{ copy().acta.title }}</h2>
+      <p class="lead">{{ copy().acta.text }}</p>
+    </div>
+    <div class="desk" appSeen>
+      <app-acta-sheet />
+    </div>
+  </div>
+</section>
+
+<section class="flush">
+  <app-ceiling class="wrap" />
+</section>
+
+<section class="compare">
+  <div class="wrap" appSeen>
+    <h2>{{ copy().compare.title }}</h2>
+    <p class="lead">{{ copy().compare.text }}</p>
+    <table>
+      <thead>
+        <tr>
+          <td></td>
+          @for (o of copy().compare.options; track o) {
+            <th scope="col">{{ o }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of copy().compare.rows; track r.label) {
+          <tr>
+            <th scope="row">{{ r.label }}</th>
+            @for (v of r.values; track $index) {
+              <td [attr.data-label]="copy().compare.options[$index]">{{ v }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="soft">
+  <app-sectors class="wrap" />
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>{{ copy().faq.title }}</h2>
+    <div>
+      @for (item of copy().faq.items; track item.q) {
+        <details name="faq">
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="close night">
+  <app-ring-field />
+  <div class="wrap offer">
+    <h2>{{ copy().close.title }}</h2>
+    <p>{{ copy().close.text }}</p>
+    <ng-container [ngTemplateOutlet]="actions" />
+  </div>
+</section>
+
+<footer class="night">
+  <div class="wrap">
+    <p class="vision">{{ copy().why.vision }}</p>
+    <p class="mission">{{ copy().why.mission }}</p>
+    <div class="footer-row">
+      <span>{{ copy().footer.place }}</span>
+      <nav aria-label="Quadra">
+        <a routerLink="/guia">{{ copy().footer.guide }}</a>
+        @if (!auth.isAuthenticated()) {
+          <a routerLink="/login">{{ copy().footer.login }}</a>
+          <a routerLink="/register">{{ copy().footer.register }}</a>
+        }
+      </nav>
+    </div>
+    <app-quadra-wordmark appSeen />
+  </div>
+</footer>

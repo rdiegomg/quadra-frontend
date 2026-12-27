@@ -25,19 +25,17 @@
       <button mat-stroked-button (click)="relayout()">
         <mat-icon>autorenew</mat-icon> {{ 'net.relayout' | t }}
       </button>
-      <button mat-stroked-button [class.active]="onlyCycles()" (click)="toggleOnlyCycles()">
+      <button mat-stroked-button [class.active]="onlyCycles()" [attr.aria-pressed]="onlyCycles()" (click)="toggleOnlyCycles()">
         <mat-icon>filter_alt</mat-icon> {{ 'anet.onlyCycles' | t }}
       </button>
     </div>
   </div>
 
   @if (loadError()) {
-    <mat-card>
-      <mat-card-content>{{ 'anet.error' | t }}</mat-card-content>
-    </mat-card>
+    <p class="panel empty">{{ 'anet.error' | t }}</p>
   } @else {
     <div class="graph-layout">
-      <div class="graph-wrap">
+      <div class="panel graph-wrap">
         @if (loading()) {
           <div class="graph-loading">{{ 'anet.loading' | t }}</div>
         }
@@ -50,8 +48,7 @@
         </div>
 
         @if (selectedNode(); as n) {
-          <mat-card class="node-card">
-            <mat-card-content>
+          <div class="panel node-card" aria-live="polite">
               <div class="node-card-head">
                 <strong>{{ n.name }}</strong>
                 <button mat-icon-button (click)="closeNodeDetail()" [attr.aria-label]="'f.close' | t">
@@ -59,15 +56,14 @@
                 </button>
               </div>
               <p class="node-meta">NIT {{ n.nit }} · {{ n.sector ?? ('anet.noSector' | t) }}</p>
-              <p class="node-total">{{ 'anet.receivable' | t }}: <strong>{{ n.receivable | number: '1.0-0' }} BOB</strong></p>
-              <p class="node-total">{{ 'anet.payable' | t }}: <strong>{{ n.payable | number: '1.0-0' }} BOB</strong></p>
-            </mat-card-content>
-          </mat-card>
+              <p class="node-total">{{ 'anet.receivable' | t }}: <strong>{{ n.receivable | money }}</strong></p>
+              <p class="node-total">{{ 'anet.payable' | t }}: <strong>{{ n.payable | money }}</strong></p>
+          </div>
         }
       </div>
 
-      <aside class="cycles-panel">
-        <h2>{{ 'anet.cyclesTitle' | t }} ({{ filteredCycles().length }})</h2>
+      <aside class="panel cycles-panel">
+        <h2 class="section-title">{{ 'anet.cyclesTitle' | t }} ({{ filteredCycles().length }})</h2>
         <p class="panel-hint">
           {{ 'anet.panelHint' | t }}
         </p>
@@ -76,12 +72,13 @@
             <button
               class="cycle-item"
               [class.selected]="selectedCycleIndex() === entry.index"
+              [attr.aria-pressed]="selectedCycleIndex() === entry.index"
               (click)="selectCycle(entry.index)"
             >
               <span class="cycle-path">{{ entry.cycle.companies.join(' → ') }}</span>
               <span class="cycle-meta">
                 {{ 'anet.cycleMeta' | t: { n: entry.cycle.length } }}
-                <strong>{{ entry.cycle.potential_compensation | number: '1.0-0' }} BOB</strong>
+                <strong>{{ entry.cycle.potential_compensation | money }}</strong>
               </span>
             </button>
           } @empty {

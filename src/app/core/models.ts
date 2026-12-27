@@ -36,15 +36,6 @@ export interface Company {
   sector_name: string | null;
 }
 
-export interface CompanySummary {
-  company_id: number;
-  total_receivable: string;
-  total_payable: string;
-  net_balance: string;
-  pending_obligations: number;
-  overdue_obligations: number;
-}
-
 export interface Counterparty {
   id: number;
   name: string;
@@ -274,17 +265,6 @@ export interface Acta {
   all_accepted: boolean;
 }
 
-export interface Opportunity {
-  direction: 'payable' | 'receivable';
-  counterparty_id: number;
-  counterparty_name: string;
-  counterparty_nit: string;
-  counterparty_sector: string | null;
-  chain_length: number;
-  potential_compensation: string;
-  currency: string;
-}
-
 export interface AdminProposal {
   id: number;
   kind: string;
@@ -298,28 +278,6 @@ export interface AdminProposal {
   acceptances_total: number;
   created_at: string | null;
   executed_at: string | null;
-}
-
-export interface MyNetworkNode {
-  id: string;
-  label: string;
-  sector: string | null;
-  is_me: boolean;
-  is_counterparty: boolean;
-  anonymous: boolean;
-}
-
-export interface MyNetworkEdge {
-  id: string;
-  source: string;
-  target: string;
-  balance: string | null;
-  role: 'cycle' | 'chain' | 'other';
-}
-
-export interface MyNetwork {
-  nodes: MyNetworkNode[];
-  edges: MyNetworkEdge[];
 }
 
 export interface ImportResult {

@@ -1,168 +1,212 @@
-.two-col {
+:host {
+  display: block;
+}
+
+.overview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 16px;
-  margin-bottom: 28px;
-  align-items: start;
 }
 
-h3 {
-  margin: 0 0 12px;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.top-row {
+.lead-panel {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
-  font-size: 0.9rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
 }
 
-.top-row:last-child {
-  border-bottom: none;
+.lead-panel .q-btn {
+  min-width: 164px;
+  margin-top: 28px;
 }
 
-.cycle-cell {
-  font-size: 0.85rem;
+.lead-panel mat-spinner {
+  --mat-progress-spinner-active-indicator-color: currentColor;
+}
+
+/* Parte del volumen abierto que se puede cancelar */
+.rate {
+  width: 100%;
+  height: 14px;
+  margin: 14px 0 12px;
+  border-radius: var(--q-radius-pill);
+  background: var(--q-rest);
+  overflow: hidden;
+}
+
+.rate span {
+  display: block;
+  min-width: 14px;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--q-orange);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 8px clamp(20px, 2.4vw, 32px);
+  column-gap: 40px;
+}
+
+.numbers div {
+  padding: 16px 0;
+}
+
+.numbers div:nth-child(n + 3) {
+  border-top: 1px solid var(--q-line);
+}
+
+.numbers dt {
+  color: var(--q-muted);
+  font-size: 0.9375rem;
+}
+
+.numbers dd {
+  margin: 2px 0 0;
+  font-size: 1.5rem;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.numbers .sub {
+  margin-top: 4px;
+  color: var(--q-muted);
+  font-size: 0.875rem;
+  font-weight: 450;
+  letter-spacing: 0;
   line-height: 1.4;
+}
+
+.simulation {
+  margin-top: 16px;
+  padding: clamp(20px, 2.4vw, 32px);
+  animation: arrive 480ms var(--q-ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.simulation .figures {
+  margin: 18px 0 14px;
+}
+
+.good dd {
+  color: var(--q-positive);
+}
+
+/* ---- Listas con barra proporcional ---- */
+.tops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 40px 48px;
+  margin: 48px 0 40px;
+}
+
+.sectors {
+  grid-column: 1 / -1;
+}
+
+.sectors .top {
+  columns: 3 280px;
+  column-gap: 48px;
+}
+
+.top {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top li {
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  padding: 9px 0;
+  line-height: 1.35;
+}
+
+.top strong {
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.top i {
+  grid-column: 1 / -1;
+  min-width: 6px;
+  height: 6px;
+  border-radius: var(--q-radius-pill);
+  background: var(--q-orange-soft);
+}
+
+/* ---- Tablas ---- */
+.cycle-cell {
+  line-height: 1.45;
 }
 
 .acta-ref {
   display: block;
-  font-family: ui-monospace, monospace;
-  font-size: 0.72rem;
-  color: var(--mat-sys-primary);
   margin-top: 2px;
-}
-
-.empty-filter {
-  padding: 24px;
-  text-align: center;
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.status-EXECUTED {
-  background: rgba(46, 125, 79, 0.14);
-  color: #2e7d4f;
-}
-
-.status-REJECTED {
-  background: rgba(211, 47, 47, 0.12);
-  color: #c62828;
+  color: var(--q-accent-text);
+  font-size: 0.875rem;
+  font-weight: 560;
 }
 
 .compensation {
-  font-weight: 700;
-  color: var(--quadra-copper);
+  color: var(--q-accent-text);
+  font-weight: 560;
 }
 
-:host-context(html.dark-theme) .compensation {
-  color: var(--quadra-copper-light);
+.mat-column-volume,
+.mat-column-compensation,
+.mat-column-balance,
+.mat-column-hAmount {
+  text-align: right;
+  white-space: nowrap;
 }
 
-.stat-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.stat-icon {
-  color: var(--quadra-copper);
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
-}
-
-.stat-note {
-  font-size: 0.75rem;
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.highlight-grid .stat-card.metric {
-  border: 1px solid color-mix(in srgb, var(--quadra-copper) 35%, transparent);
-  background: linear-gradient(
-    140deg,
-    color-mix(in srgb, var(--quadra-copper) 6%, var(--mat-sys-surface)),
-    var(--mat-sys-surface)
-  );
-}
-
-.sim-card mat-card-content {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.sim-btn {
-  align-self: flex-start;
-}
-
-.sim-result {
-  margin-bottom: 24px;
-  border-left: 4px solid #2e7d4f;
-}
-
-.sim-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.sim-head mat-icon {
-  color: #2e7d4f;
-}
-
-.sim-head h3 {
-  margin: 0;
-  text-transform: none;
-  letter-spacing: normal;
-  font-size: 1.05rem;
-  color: inherit;
-}
-
-.sim-figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 14px;
-  margin-bottom: 10px;
-}
-
-.sfig {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.sfig span {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--mat-sys-on-surface-variant);
-}
-
-.sfig strong {
-  font-size: 1.15rem;
-}
-
-.sim-note {
-  font-size: 0.8rem;
-  color: var(--mat-sys-on-surface-variant);
-  margin: 0;
+.mat-column-due,
+.mat-column-ends_in_cycle,
+.mat-column-hStatus {
+  padding-left: 40px;
 }
 
 .company-filter {
-  margin-top: 16px;
-  min-width: 260px;
+  width: min(320px, 100%);
+  margin-top: 20px;
 }
 
-.empty {
-  padding: 16px 0 8px;
-  color: var(--mat-sys-on-surface-variant);
-  font-size: 0.9rem;
+@media (max-width: 960px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .numbers {
+    column-gap: 20px;
+  }
+
+  .numbers dd:not(.sub) {
+    font-size: 1.25rem;
+  }
+}
+
+/* Apiladas, la primera celda dice de qué se trata y ocupa todo el ancho */
+@media (max-width: 640px) {
+  .stack-table .mat-mdc-cell:first-child {
+    grid-column: 1 / -1;
+    font-weight: 560;
+  }
+
+  .company-filter {
+    width: 100%;
+  }
 }

@@ -1,227 +1,102 @@
 <div class="page">
   @if (company(); as c) {
-    <mat-card class="profile-card">
-      <mat-card-content>
-        <div class="profile-head">
-          <div class="avatar">{{ initials() }}</div>
-          <div class="profile-info">
-            <h1>{{ c.name }}</h1>
-            <p>NIT {{ c.nit }} · {{ c.legal_type }} · {{ c.sector_name }}</p>
-            <span class="verified"><mat-icon>verified</mat-icon> {{ 'dash.verified' | t }}</span>
-          </div>
-        </div>
-        @if (summary(); as s) {
-          <div class="kpi-row">
-            <div class="kpi">
-              <span>{{ 'dash.receivable' | t }}</span>
-              <strong class="good">{{ asNumber(s.total_receivable) | number: '1.0-0' }} BOB</strong>
-            </div>
-            <div class="kpi">
-              <span>{{ 'dash.payable' | t }}</span>
-              <strong>{{ asNumber(s.total_payable) | number: '1.0-0' }} BOB</strong>
-            </div>
-            <div class="kpi">
-              <span>{{ 'dash.net' | t }}</span>
-              <strong [class.good]="asNumber(s.net_balance) >= 0" [class.bad]="asNumber(s.net_balance) < 0">
-                {{ asNumber(s.net_balance) | number: '1.0-0' }} BOB
-              </strong>
-              <small>{{ (asNumber(s.net_balance) >= 0 ? 'dash.netPos' : 'dash.netNeg') | t }}</small>
-            </div>
-            <div class="kpi highlight">
-              <span>{{ 'dash.compensable' | t }}</span>
-              <strong>{{ compensableTotal() | number: '1.0-0' }} BOB</strong>
-              <small>{{ 'dash.compensableSub' | t: { n: chains().length, w: (chains().length === 1 ? 'w.chain' : 'w.chains') | t } }}</small>
-            </div>
-          </div>
-          <div class="mini-stats">
-            <span class="mini-chip">
-              <mat-icon>pending_actions</mat-icon> {{ 'dash.openN' | t: { n: s.pending_obligations } }}
-            </span>
-            <span class="mini-chip" [class.warn]="s.overdue_obligations > 0">
-              <mat-icon>event_busy</mat-icon> {{ 'dash.overdueN' | t: { n: s.overdue_obligations } }}
-            </span>
-          </div>
-        }
-      </mat-card-content>
-    </mat-card>
+    <header>
+      <h1 class="page-title">{{ c.name }}</h1>
+      <p class="page-subtitle">NIT {{ c.nit }} · {{ c.legal_type }} · {{ c.sector_name }}</p>
+    </header>
   }
 
-  <div class="section-head">
-    <h2>{{ 'dash.chainsTitle' | t }}</h2>
-    @if (chains().length > 0) {
-      <p class="section-sub">
-        {{ (chains().length === 1 ? 'dash.found1' : 'dash.foundN') | t: { n: chains().length } }}
-        {{ 'dash.canCancel' | t: { amt: (compensableTotal() | number: '1.0-0') } }}
-      </p>
-    }
-  </div>
+  @if (loadError()) {
+    <p class="panel empty">{{ 'dash.error' | t }}</p>
+  } @else if (accounts(); as acc) {
+    @if (acc.receivable.length + acc.payable.length + chains().length === 0) {
+      <section class="lead-panel night start">
+        <h2>{{ 'dash.start.title' | t }}</h2>
+        <p>{{ 'dash.start.text' | t }}</p>
+        <a class="q-btn" routerLink="/obligations">{{ 'dash.start.action' | t }}</a>
+      </section>
+    } @else {
+      @for (n of acc.nettings; track n.currency) {
+        <app-balance
+          class="balance"
+          [owed]="n.receivable.now"
+          [owe]="n.payable.now"
+          [currency]="n.currency"
+          [from]="0"
+        />
+      }
 
-  @if (chains().length === 0) {
-    <mat-card class="empty-chains">
-      <mat-card-content>
-        <mat-icon>link_off</mat-icon>
-        <h3>{{ 'dash.empty.title' | t }}</h3>
-        <p>
-          {{ 'dash.empty.text' | t }}
-        </p>
-      </mat-card-content>
-    </mat-card>
-  } @else {
-    <div class="chains-list">
-      @for (ch of chains(); track $index) {
-        <mat-card class="chain-card" [class.expanded]="expanded() === $index" [class.accepted]="ch.proposal_status === 'EXECUTED'">
-          <mat-card-content>
-            <div class="chain-head">
-              <div class="chain-badges">
-                <span class="chain-kind" [class.open]="ch.kind === 'chain'">
-                  <mat-icon>{{ ch.kind === 'cycle' ? 'autorenew' : 'linear_scale' }}</mat-icon>
-                  {{ chainTitle(ch) }}
-                </span>
-                <span class="chain-status" [class.open]="ch.status === 'compensable'">
-                  {{ (ch.status === 'ready' ? 'dash.status.ready' : 'dash.status.comp') | t }}
-                </span>
-                @if (ch.proposal_status === 'EXECUTED') {
-                  <span class="chain-status executed"><mat-icon>task_alt</mat-icon> {{ 'dash.status.executed' | t }}</span>
-                } @else if (ch.proposal_status === 'REJECTED') {
-                  <span class="chain-status rejected"><mat-icon>cancel</mat-icon> {{ 'dash.status.rejected' | t }}</span>
-                } @else if (ch.proposal_status === 'STALE') {
-                  <span class="chain-status stale"><mat-icon>schedule</mat-icon> {{ 'dash.status.stale' | t }}</span>
-                } @else if (ch.proposal_status === 'PENDING') {
-                  <span class="chain-status pending">
-                    <mat-icon>how_to_vote</mat-icon>
-                    {{ 'dash.status.votes' | t: { done: ch.acceptances_done, total: ch.acceptances_total } }}
-                  </span>
-                }
-              </div>
-              @if (ch.first_due_date) {
-                <span class="chain-due">{{ 'dash.firstDue' | t: { date: (ch.first_due_date | date: 'd MMM y') } }}</span>
-              }
-            </div>
+      <!-- Lo que hay para decidir -->
+      <section class="group" aria-labelledby="propuestas">
+        <h2 class="section-title" id="propuestas">{{ 'dash.proposals' | t }}</h2>
+        @for (ch of open(); track $index) {
+          <app-proposal-card
+            [currency]="ch.currency"
+            [lines]="linesOf(ch)"
+            [state]="stateOf(ch)"
+            [done]="ch.acceptances_done"
+            [total]="ch.acceptances_total || ch.length"
+            [busy]="responding() !== null"
+            [from]="0"
+            (accept)="respond(ch, 'accept')"
+            (reject)="respond(ch, 'reject')"
+          />
+        } @empty {
+          <p class="panel empty">{{ 'dash.none' | t }}</p>
+        }
+      </section>
 
-            <p class="chain-participants">{{ participantsLine(ch) }}</p>
+      <!-- Cuentas -->
+      <section class="group" aria-labelledby="cuentas">
+        <div class="group-head">
+          <h2 class="section-title" id="cuentas">{{ 'dash.accounts' | t }}</h2>
+          <a routerLink="/obligations">{{ 'dash.accounts.all' | t }}</a>
+        </div>
+        <div class="sides">
+          <app-account-list
+            class="panel side"
+            [accounts]="acc.receivable"
+          />
+          <app-account-list
+            class="panel side"
+            [owe]="true"
+            [accounts]="acc.payable"
+          />
+        </div>
+      </section>
 
-            <div class="chain-figures">
-              @if (asNumber(ch.cancelled_amount) > 0) {
-                <div class="cfig">
-                  <span>{{ 'dash.fig.cancelled' | t }}</span>
-                  <strong class="good">{{ asNumber(ch.cancelled_amount) | number: '1.0-0' }} {{ ch.currency }}</strong>
-                </div>
-              }
-              @if (asNumber(ch.receivable_forgone) > 0) {
-                <div class="cfig">
-                  <span>{{ 'dash.fig.forgone' | t }}</span>
-                  <strong>{{ asNumber(ch.receivable_forgone) | number: '1.0-0' }} {{ ch.currency }}</strong>
-                </div>
-              }
-              @if (asNumber(ch.est_savings) > 0) {
-                <div class="cfig">
-                  <span>{{ 'dash.fig.savings' | t }}</span>
-                  <strong class="good">≈ {{ asNumber(ch.est_savings) | number: '1.0-0' }} {{ ch.currency }}</strong>
-                </div>
-              }
-            </div>
-
-            <p class="chain-note">{{ positionNote(ch) }}</p>
-
-            @if (expanded() === $index) {
-              <div class="chain-detail">
-                <h4>{{ 'dash.detail.title' | t }}</h4>
-                <app-chain-ring [chain]="ch" [sectors]="sectors()"></app-chain-ring>
-                <div class="edge-list">
-                  @for (e of ch.edges; track $index) {
-                    <div class="edge-row" [class.mine]="e.debtor_is_me || e.creditor_is_me">
-                      <span class="edge-parties">
-                        {{ e.debtor_label }}@if (e.debtor_is_me) { <em>{{ 'dash.youParen' | t }}</em> }
-                        <mat-icon>arrow_forward</mat-icon>
-                        {{ e.creditor_label }}@if (e.creditor_is_me) { <em>{{ 'dash.youParen' | t }}</em> }
-                      </span>
-                      <span class="edge-amounts">
-                        @if (e.balance === null) {
-                          <span class="private">{{ 'dash.privateAmount' | t }}</span>
-                        } @else {
-                          {{ asNumber(e.balance) | number: '1.0-0' }}
-                        }
-                        <span class="edge-cancel">
-                          {{ 'dash.cancelledShort' | t }} {{ asNumber(e.cancelled) | number: '1.0-0' }}
-                          @if (e.remainder !== null && asNumber(e.remainder) > 0) {
-                            · {{ 'dash.remains' | t }} {{ asNumber(e.remainder) | number: '1.0-0' }}
-                          }
-                        </span>
-                      </span>
-                    </div>
+      <!-- Lo que ya se resolvió -->
+      @if (closed().length > 0) {
+        <section class="group" aria-labelledby="anteriores">
+          <h2 class="section-title" id="anteriores">{{ 'dash.history' | t }}</h2>
+          <ul class="panel history">
+            @for (ch of closed(); track $index) {
+              <li>
+                <div>
+                  <strong>{{ headline(ch) }}</strong>
+                  @if (ch.proposal_status === 'EXECUTED') {
+                    @for (l of linesOf(ch); track l.name + l.owe) {
+                      <span>{{ pastLine(l, ch.currency) }}</span>
+                    }
+                  } @else {
+                    <span>{{ 'dash.with.names' | t: { names: namesOf(ch) } }}</span>
                   }
                 </div>
-                <p class="privacy-note">
-                  <mat-icon>lock</mat-icon>
-                  {{ 'dash.privacy' | t }}
-                </p>
-              </div>
-            }
-
-            <div class="chain-actions">
-              <button mat-button (click)="toggleDetail($index)">
-                {{ (expanded() === $index ? 'dash.hideForm' : 'dash.seeForm') | t }}
-              </button>
-              @if (ch.proposal_status === 'EXECUTED') {
-                <button mat-stroked-button (click)="openActa(ch)">
-                  <mat-icon>description</mat-icon> {{ 'dash.acta' | t }}
-                </button>
-              } @else if (ch.proposal_status === 'PENDING') {
-                @if (ch.my_decision === 'ACCEPTED') {
-                  <span class="accepted-tag"><mat-icon>check_circle</mat-icon> {{ 'dash.youAccepted' | t }}</span>
-                } @else {
-                  <button mat-flat-button (click)="respond(ch, 'accept')" [disabled]="responding() !== null">
-                    <mat-icon>check</mat-icon> {{ 'dash.accept' | t }}
-                  </button>
-                  <button mat-button class="reject-btn" (click)="respond(ch, 'reject')" [disabled]="responding() !== null">
-                    {{ 'dash.reject' | t }}
+                <span class="status-chip status-{{ ch.proposal_status }}">{{
+                  'dash.status.' + ch.proposal_status | t
+                }}</span>
+                @if (ch.proposal_status === 'EXECUTED') {
+                  <button mat-stroked-button (click)="openActa(ch)">
+                    <mat-icon>description</mat-icon> {{ 'dash.acta' | t }}
                   </button>
                 }
-              }
-            </div>
-          </mat-card-content>
-        </mat-card>
+              </li>
+            }
+          </ul>
+        </section>
       }
-    </div>
-  }
-
-  @if (opportunities().length > 0) {
-    <div class="section-head">
-      <h2>{{ 'opp.title' | t }}</h2>
-      <p class="section-sub">{{ 'opp.subtitle' | t }}</p>
-    </div>
-    <div class="chains-list">
-      @for (o of opportunities(); track o.direction + '-' + o.counterparty_id) {
-        <mat-card class="chain-card opportunity-card">
-          <mat-card-content>
-            <div class="chain-head">
-              <div class="chain-badges">
-                <span class="chain-kind open">
-                  <mat-icon>link</mat-icon> {{ 'opp.badge' | t }}
-                </span>
-              </div>
-              <span class="chain-due">
-                {{ 'opp.unlocks' | t: { amt: (asNumber(o.potential_compensation) | number: '1.0-0'), cur: o.currency } }}
-              </span>
-            </div>
-            <p class="chain-participants">
-              {{ (o.direction === 'payable' ? 'opp.ifYouOwe' : 'opp.ifOwesYou') | t: { name: o.counterparty_name } }}
-            </p>
-            <p class="chain-note">
-              {{ o.counterparty_sector }} · {{ 'opp.chainLen' | t: { n: o.chain_length } }}
-            </p>
-            <div class="chain-actions">
-              <a
-                mat-stroked-button
-                routerLink="/obligations"
-                [queryParams]="{ nit: o.counterparty_nit, direction: o.direction }"
-              >
-                <mat-icon>add</mat-icon> {{ 'opp.register' | t }}
-              </a>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      }
-    </div>
+    }
+  } @else {
+    <p class="panel empty">{{ 'dash.loading' | t }}</p>
   }
 </div>

@@ -1,0 +1,175 @@
+:host {
+  display: block;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.text {
+  max-width: 46ch;
+  margin: 20px 0 clamp(28px, 3vw, 44px);
+  color: var(--q-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-top: 22px;
+}
+
+output {
+  font-size: 1.25rem;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+
+input {
+  --thumb: 28px;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(
+    to right,
+    var(--q-orange) calc(var(--fill) * (100% - var(--thumb)) + var(--thumb) / 2),
+    var(--q-rest) 0
+  );
+}
+
+input::-moz-range-track {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--q-rest);
+}
+
+input::-moz-range-progress {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--q-orange);
+}
+
+input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -11px;
+  border: 7px solid var(--q-orange);
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+  transition: transform 160ms var(--q-ease-out);
+}
+
+input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 7px solid var(--q-orange);
+  border-radius: 50%;
+  background: #fff;
+}
+
+input:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+/* ---- Resultado ---- */
+.label {
+  margin: 0;
+  color: var(--q-muted);
+  font-size: 1.125rem;
+}
+
+.amount {
+  margin: 6px 0 clamp(24px, 3vw, 40px);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.bars {
+  display: grid;
+  gap: 6px;
+}
+
+.bar-name {
+  color: var(--q-muted);
+  font-size: 0.9375rem;
+}
+
+.bar + .bar-name {
+  margin-top: 10px;
+}
+
+.bar {
+  position: relative;
+  overflow: hidden;
+  height: clamp(30px, 3.4vw, 46px);
+  border-radius: 12px;
+  background: var(--q-panel);
+}
+
+.bar span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transition: transform 380ms var(--q-ease-out);
+}
+
+.whole {
+  background: var(--q-rest);
+}
+
+.cancelled {
+  background: var(--q-orange);
+}
+
+/* La primera vez las barras crecen desde cero */
+.waits:not(.seen) .bar span {
+  transform: scaleX(0) !important;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin: clamp(22px, 2.6vw, 32px) 0 0;
+}
+
+dt {
+  color: var(--q-muted);
+}
+
+dd {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .result {
+    border-radius: 22px;
+  }
+}

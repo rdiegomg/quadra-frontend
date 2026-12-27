@@ -20,6 +20,9 @@ interface TokenResponse {
   access_token: string;
 }
 
+const saveToken = ({ access_token }: TokenResponse): void =>
+  localStorage.setItem(TOKEN_KEY, access_token);
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
@@ -43,11 +46,12 @@ export class AuthService {
       .post<TokenResponse>(`${this.api}/auth/login`, body.toString(), {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       })
-      .pipe(
-        tap(({ access_token }) => {
-          localStorage.setItem(TOKEN_KEY, access_token);
-        }),
-      );
+      .pipe(tap(saveToken));
+  }
+
+  /** Entra a la demo. El servidor le da a cada visita su propia copia de los datos. */
+  startDemo(): Observable<TokenResponse> {
+    return this.http.post<TokenResponse>(`${this.api}/demo/start`, null).pipe(tap(saveToken));
   }
 
   register(payload: RegisterPayload): Observable<User> {

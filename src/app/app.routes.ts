@@ -14,6 +14,11 @@ export const routes: Routes = [
       import('./features/guide/guide.component').then((m) => m.GuideComponent),
   },
   {
+    path: 'demo',
+    loadComponent: () =>
+      import('./features/demo/demo.component').then((m) => m.DemoComponent),
+  },
+  {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>

@@ -2,14 +2,14 @@ import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ApiService } from '../../core/api.service';
+import { apiError } from '../../core/api-error';
 import { I18nService, TranslatePipe } from '../../core/i18n';
 import { ImportResult } from '../../core/models';
 
 @Component({
   selector: 'app-import-dialog',
-  imports: [MatDialogModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, TranslatePipe],
+  imports: [MatDialogModule, MatButtonModule, MatIconModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title>{{ 'imp.title' | t }}</h2>
     <mat-dialog-content>
@@ -29,11 +29,8 @@ import { ImportResult } from '../../core/models';
 
       @if (!result()) {
         <button mat-stroked-button class="file-btn" (click)="fileInput.click()" [disabled]="uploading()">
-          @if (uploading()) {
-            <mat-spinner diameter="18" /> {{ 'imp.uploading' | t }}
-          } @else {
-            <ng-container><mat-icon>upload_file</mat-icon></ng-container> {{ 'imp.choose' | t }}
-          }
+          <mat-icon>{{ uploading() ? 'hourglass_empty' : 'upload_file' }}</mat-icon>
+          {{ (uploading() ? 'imp.uploading' : 'imp.choose') | t }}
         </button>
         <input #fileInput type="file" accept=".csv" hidden (change)="upload($event)" />
       } @else {
@@ -46,7 +43,7 @@ import { ImportResult } from '../../core/models';
             <p class="skipped-title">{{ 'imp.skipped' | t: { n: result()!.skipped.length } }}</p>
             <ul class="skipped">
               @for (s of result()!.skipped; track s.row) {
-                <li>{{ 'imp.row' | t: { n: s.row } }} — {{ s.reason }}</li>
+                <li>{{ 'imp.row' | t: { n: s.row } }}: {{ s.reason }}</li>
               }
             </ul>
           }
@@ -54,7 +51,7 @@ import { ImportResult } from '../../core/models';
       }
 
       @if (error()) {
-        <p class="error">{{ error() }}</p>
+        <p class="error" role="alert">{{ error() }}</p>
       }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
@@ -66,20 +63,61 @@ import { ImportResult } from '../../core/models';
     </mat-dialog-actions>
   `,
   styles: `
-    .intro { font-size: 0.88rem; color: var(--mat-sys-on-surface-variant); }
-    .format {
-      display: flex; flex-direction: column; gap: 4px;
-      background: var(--mat-sys-surface-container-low);
-      border-radius: 10px; padding: 12px; margin: 12px 0 18px;
+    .intro {
+      margin: 0;
+      color: var(--q-muted);
+      line-height: 1.5;
     }
-    .format strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mat-sys-on-surface-variant); }
-    .format code { font-size: 0.75rem; white-space: pre-wrap; word-break: break-all; }
-    .format small { font-size: 0.72rem; color: var(--mat-sys-on-surface-variant); margin-top: 4px; }
-    .file-btn { width: 100%; height: 52px; border-style: dashed; display: flex; gap: 8px; align-items: center; justify-content: center; }
-    .result-ok { display: flex; align-items: center; gap: 8px; color: #2e7d4f; }
-    .skipped-title { font-size: 0.82rem; margin: 12px 0 4px; color: var(--mat-sys-on-surface-variant); }
-    .skipped { margin: 0; padding-left: 18px; font-size: 0.78rem; color: var(--mat-sys-error); max-height: 140px; overflow: auto; }
-    .error { color: var(--mat-sys-error); font-size: 0.82rem; }
+    .format {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      margin: 20px 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--q-mist);
+      color: var(--q-text);
+    }
+    .format strong {
+      font-weight: 560;
+    }
+    .format code {
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      white-space: pre;
+    }
+    .format small {
+      margin-top: 4px;
+      color: var(--q-muted);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .file-btn {
+      width: 100%;
+      height: 52px;
+    }
+    .result-ok {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--q-positive);
+    }
+    .skipped-title {
+      margin: 16px 0 4px;
+      color: var(--q-text);
+    }
+    .skipped {
+      max-height: 160px;
+      margin: 0;
+      padding-left: 18px;
+      overflow: auto;
+      color: var(--q-danger);
+      font-size: 0.875rem;
+    }
+    .error {
+      margin: 12px 0 0;
+      color: var(--q-danger);
+    }
   `,
 })
 export class ImportDialogComponent {
@@ -103,7 +141,7 @@ export class ImportDialogComponent {
       },
       error: (err) => {
         this.uploading.set(false);
-        this.error.set(err.error?.detail ?? this.i18n.t('imp.error'));
+        this.error.set(apiError(err, this.i18n.t('imp.error')));
       },
     });
   }
